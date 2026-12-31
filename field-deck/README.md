@@ -1,6 +1,6 @@
-# ENCOM Field Library — concept 001, v0.1
+# ENCOM Field Deck / Field Library — working prototype 001, v0.1
 
-A hardware-independent, 5-inch handheld-interface **concept** for Project ENCOM. This public, source-available original demonstration furthers ENCOM's creative and educational work. It is an ordinary, self-contained HTML file that can be evaluated on an existing browser without building or connecting hardware.
+**Working prototype — not for sale yet.** Branded enclosure pending. This repository contains the hardware-independent, 5-inch target handheld-interface **software prototype** for Project ENCOM. This public, source-available original demonstration furthers ENCOM's creative and educational work. It is an ordinary, self-contained HTML file that can be evaluated on an existing browser without building or connecting hardware.
 
 ## Try it
 
@@ -15,9 +15,9 @@ The dataset comprises nine original educational sample notes. They are not a val
 ## Scope and hardware limitations
 
 - Illustrative ENCOM graphite/orange/teal enclosure with responsive screen. **5-inch** describes a target product concept, not an actual measured browser display, CAD drawing, printable enclosure, or verified hardware fit.
-- No working hardware, receiver/transmitter, GNSS, sensors, environmental measurement, local AI model, battery management, electrical schematic, or live data capture. The status indicator always says *simulated offline*; it does not infer device connectivity.
+- This browser prototype does not operate or demonstrate a physical receiver/transmitter, GNSS, sensors, environmental measurement, local AI model, battery management, electrical schematic, or live data capture. The status indicator always says *simulated offline*; it does not infer device connectivity.
 - No network calls, APIs, third-party runtime libraries, tracking, data upload, login, credentials or installation. All records are embedded in one HTML file; the page's content-security policy blocks external resources and connections. No background processes or persistent browser storage.
-- To make a physical device later, the owner would first select a suitable SBC/display and verify the display resolution, input controls, OS/browser availability, enclosure fit, power/thermal behavior and safe electrical design. A real hardware build, RF functions, validated dataset or sensor integration is a separately scoped task, not represented as completed.
+- For physical hardware validation, the owner would select a suitable SBC/display and verify the display resolution, input controls, OS/browser availability, enclosure fit, power/thermal behavior and safe electrical design. A real hardware build, RF functions, validated dataset or sensor integration is a separately scoped task, not represented as completed.
 - Do not use the notes for emergency navigation, plant/food safety, medical, survival or operational decisions. This concept supplies educational samples, no plant edibility or medical advice.
 
 ## Files

@@ -1,4 +1,7 @@
-# ENCOM Pocket Lab UI concept — version 0.1
+# ENCOM Pocket Lab — working prototype, version 0.1
+
+**Working prototype — not for sale yet.** Branded enclosure pending. This repository contains the working browser-based UI prototype; hardware performance and firmware are not established by the public demo.
+
 Extract the ZIP and double-click index.html. It is self-contained and runs offline in a modern browser. No dependencies, account, installation, or networking. The 320x480 screen is a browser representation, not ESP32 firmware.
 ## Candidate components (not ordered)
 - Waveshare ESP32-S3-Touch-LCD-3.5, SKU 30733, board revision V2, ESP32-S3R8 with 16 MB flash / 8 MB PSRAM, 320x480 capacitive IPS display and microSD slot.

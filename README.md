@@ -1,11 +1,11 @@
-# ENCOM Labs | Concept Series
+# ENCOM Labs | Working Prototypes
 
-Original engineering ideas with source people can try before any physical device exists. Each episode separates **proposed hardware** from **working software** and lists what remains to be tested.
+**Working prototypes — not for sale yet.** Field Deck and Pocket Lab are in development; the branded enclosures are pending. This repository contains the working browser-based software prototypes you can try today. The public demos do not establish physical hardware performance or production readiness.
 
-| Concept | Try it | Status |
+| Project | Try it | Status |
 | --- | --- | --- |
-| Field Deck / Field Library | [Offline library demo](field-deck/index.html) · [documentation](field-deck/README.md) | Software concept; hardware not built |
-| Pocket Lab | [ESP32 interface demo](pocket-lab/index.html) · [documentation](pocket-lab/README.md) | Software concept; not device firmware |
+| Field Deck / Field Library | [Offline library demo](field-deck/index.html) · [documentation](field-deck/README.md) | Working software prototype; not for sale yet |
+| Pocket Lab | [ESP32 interface demo](pocket-lab/index.html) · [documentation](pocket-lab/README.md) | Working software prototype; not for sale yet |
 
 Download either folder or the repository and open the relevant HTML file locally. Sample content is original, educational, and deliberately limited. No live radio, device scanning, AI, positioning, or internet services are implemented. These are not emergency or medical tools.
 
