@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<title>ENCOM Pocket Lab • Offline simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1114;color:#e4ebe9;font:15px system-ui,sans-serif;min-height:100vh;display:grid;place-content:center;padding:18px}
+h1,h2,h3,p{margin:0} .branding{width:320px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;color:#769692;letter-spacing:2px;font-size:10px;font-weight:800}
+.branding strong{color:#f3faf7;font-size:14px}.case{width:350px;max-width:100vw;padding:14px;border:1px solid #65716d;border-radius:22px;background:linear-gradient(125deg,#a2a9a3,#3b4543 42%,#5a6660);box-shadow:0 14px 30px #0009}
+.screen{width:320px;height:480px;background:#071414;color:#d5e9e3;border:1px solid #364c49;display:flex;flex-direction:column;overflow:hidden;max-width:100%}
+header,footer{background:#102523;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px;font-size:10px;letter-spacing:1px;min-height:35px;font-weight:700}
+header .badge{color:#f2bf79;border:1px solid #b77837;border-radius:3px;padding:4px;letter-spacing:.6px}.screen main{padding:11px;flex:1;overflow:auto;min-height:0}
+.intro{font-size:12px;line-height:1.45;color:#90b5ad;margin:5px 0 12px}.eyebrow{font-size:10px;color:#63e8cc;letter-spacing:1.8px;font-weight:bold}.screen h1{font-size:25px;line-height:1.1;margin:4px 0}.tile{width:100%;display:flex;text-align:left;align-items:center;gap:10px;padding:9px;margin-bottom:8px;min-height:57px}
+button{background:#102b29;color:#e0f2ec;border:1px solid #38655e;border-radius:5px;padding:9px;font:700 12px system-ui;cursor:pointer;min-height:41px}button:focus-visible{outline:3px solid #f4ba6f;outline-offset:-2px}button:hover{background:#174640}.icon{width:32px;height:32px;flex:none;border:1px solid #4f8e83;border-radius:4px;display:grid;place-items:center;font:800 18px monospace;color:#5ae5c6} .tile span{display:block;color:#87b4aa;font-size:10px;font-weight:400;margin-top:3px}.right{margin-left:auto;color:#5ae5c6}.row{display:flex;gap:7px;margin:9px 0}.row button{flex:1}.panel{border:1px solid #244c45;background:#0e2421;padding:10px;border-radius:4px;margin:8px 0;line-height:1.4;font-size:12px}.panel strong{color:#8be9d3}.section{font-size:14px;margin:8px 0;color:#e8ede8}.list{padding-left:18px;font-size:12px;line-height:1.5}.metric{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #23403b;font-size:12px}.metric:last-child{border:0}.metric b{color:#79e6c9}.small{color:#9ab6ae;font-size:10px;line-height:1.4}.bargraph{display:flex;gap:3px;align-items:end;height:65px;padding:6px;background:repeating-linear-gradient(#102827 0 1px,transparent 1px 16px);border:1px solid #326258}.bargraph i{flex:1;background:#6cdeb9;min-height:3px}.note{color:#eeb66d;font-size:11px}.bottom{width:320px;margin:12px auto 0;color:#8ca6a0;font-size:11px;text-align:center;line-height:1.5}.qa{min-height:35px;color:#eeb66d}
+@media(max-width:365px){body{padding:0}.case{padding:7px;width:336px}}
+</style>
+</head>
+<body><div class="branding"><strong>ENCOM LABS</strong><span>POCKET LAB / 01</span></div>
+<div class="case"><div class="screen" aria-label="Simulated 320 by 480 device display">
+<header><span>◈ POCKET LAB</span><span class="badge">SIMULATED · OFFLINE</span></header>
+<main id="view" aria-live="polite"></main>
+<footer><button id="home" style="min-height:27px;padding:5px 10px">⌂ HOME</button><span>NO DEVICE ACCESS</span><span>V0.1</span></footer></div></div>
+<p class="bottom">Interactive UI concept · not real telemetry or shipping firmware. No hardware, connections, or radios accessed.</p>
+<script>
+"use strict";
+const view=document.getElementById("view");
+const lessons=[
+  ["What is a network?","A local network connects devices you own, such as a laptop and a router. Start with your own lab and never assume permission to access another person's devices."],
+  ["What is an IP address?","An IP address identifies an interface on a network. A private local address commonly identifies devices within your own network, not a person."],
+  ["What is DHCP?","DHCP supplies configuration like a local address and gateway. If your own device cannot obtain an address, check your local router's status and cables."],
+  ["What is signal strength?","Signal strength is one measurement of a received radio signal; it does not identify a person or prove the presence of a specific device. The Classroom uses invented data only."],
+  ["What is secure updating?","Use trusted publisher releases, check integrity hashes, keep important data backed up, and maintain a documented recovery path."]
+];
+const fixtures=[
+  {title:"Healthy connection",link:"Connected",address:"192.0.2.10",gateway:"192.0.2.1",endpoint:"OK",advice:"A fictional owned-device connection succeeded. Verify your real setup separately."},
+  {title:"Address missing",link:"Connected",address:"Not assigned",gateway:"Unavailable",endpoint:"Not attempted",advice:"Check the authorized router's DHCP service and restart your own device."},
+  {title:"Endpoint unavailable",link:"Connected",address:"192.0.2.10",gateway:"192.0.2.1",endpoint:"Timed out",advice:"An example local service is unavailable. Check that your own service is running."}
+];
+let fixture=0,lesson=0,trace=0,checked=false;
+function paint(html){view.innerHTML=html;view.scrollTop=0}
+function title(k,t,p){return '<div class="eyebrow">'+k+'</div><h1>'+t+'</h1><p class="intro">'+p+'</p>'}
+function btn(text,action,cls=""){return '<button type="button" class="'+cls+'" data-go="'+action+'">'+text+'</button>'}
+function tile(icon,title,desc,action){return btn('<div class="icon">'+icon+'</div><div>'+title+'<span>'+desc+'</span></div><b class="right">›</b>',action,"tile")}
+function home(){paint(title("THE LEARNING TERMINAL","Pocket Lab","A pocket-sized workspace for learning, practice and recovery.")+
+tile("▤","Field Library","Offline reference &amp; essentials","library")+tile("⇄","Connectivity","Own-network diagnostics lesson","connect")+tile("∿","Signal Classroom","Synthetic signal graphs &amp; quiz","signal")+tile("⚙","Device &amp; recovery","Hardware concept &amp; self-test","device")+'<div class="small">All values in this browser demonstration are fictional.</div>')}
+function library(){paint(title("01 / FIELD LIBRARY","Learn offline","Five original mini lessons embedded in this concept.")+
+lessons.map((l,i)=>btn('<div class="icon">'+(i+1)+'</div><div>'+l[0]+'<span>Read lesson</span></div><b class="right">›</b>',"lesson:"+i,"tile")).join(""))}
+function article(){paint(title("LESSON "+(lesson+1)+" / 5",lessons[lesson][0],"Original ENCOM classroom note.")+'<div class="panel">'+lessons[lesson][1]+'</div><p class="note">Practice only in your own lab.</p><div class="row">'+btn("‹ Library","library")+btn("Next ›","nextlesson")+'</div>')}
+function connectivity(){const f=fixtures[fixture];paint(title("02 / FICTIONAL FIXTURE","Connectivity","No actual network check. Switch a synthetic scenario.")+
+'<div class="panel"><strong>'+f.title+'</strong>'+[['Link',f.link],['Example device',f.address],['Example gateway',f.gateway],['Local endpoint',f.endpoint]].map(r=>'<div class="metric"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join("")+'</div><p class="small">192.0.2.0/24 is reserved for examples, per RFC 5737.</p><div class="panel">'+f.advice+'</div><div class="row">'+btn("‹ Scenario","prevfixture")+btn("Scenario ›","nextfixture")+'</div>')}
+function signal(){const samples=Array.from({length:24},(_,i)=>Math.max(7,Math.min(97,Math.round(39+20*Math.sin((i+trace*3)*.54)+14*Math.cos(i*1.9+trace)))));paint(title("03 / SIMULATED DATA","Signal Classroom","Generated sample strengths, not live radio measurements.")+
+'<div class="panel"><strong>INVENTED SAMPLE SERIES '+(trace+1)+'</strong><div class="bargraph" aria-label="Synthetic signal chart">'+samples.map(n=>'<i style="height:'+n+'%"></i>').join("")+'</div><div class="metric"><span>Samples</span><b>24</b></div><div class="metric"><span>Maximum (arbitrary units)</span><b>'+Math.max(...samples)+'</b></div></div><div class="row">'+btn("Next synthetic trace","nexttrace")+'</div><p class="section">Can this graph identify a person?</p><div class="row">'+btn("Yes","wrong")+btn("No","correct")+'</div><p class="qa" id="answer"></p>')}
+function device(){paint(title("04 / CONCEPT STATUS","Device","Target board and recovery plan; no hardware is connected.")+
+'<div class="panel"><div class="metric"><span>Target board</span><b>ESP32-S3</b></div><div class="metric"><span>Flash / PSRAM</span><b>16 / 8 MB</b></div><div class="metric"><span>Display target</span><b>320 × 480</b></div><div class="metric"><span>microSD / USB</span><b>Planned</b></div><div class="metric"><span>Physical self-test</span><b>UNRUN</b></div></div>'+tile("✓","UI checklist","Check simulated app tiles","selftest")+tile("↺","Factory recovery","Offline recovery explainer","recovery"))}
+function selftest(){checked=true;paint(title("BROWSER CHECKLIST","UI self-test","These are placeholders for device checks, not verified electronics.")+'<div class="panel"><div class="metric"><span>HTML view loaded</span><b>YES</b></div><div class="metric"><span>Touch panel</span><b>UNRUN</b></div><div class="metric"><span>SD / USB</span><b>UNRUN</b></div><div class="metric"><span>Physical recovery</span><b>UNRUN</b></div></div>'+btn("Back to device","device"))}
+function recovery(){paint(title("RECOVERY PLAN","Start fresh","A future release would support a board-matched factory image.")+'<div class="panel"><strong>1. Save notes</strong><p>Backup user content before a reset.</p></div><div class="panel"><strong>2. Confirm board</strong><p>Verify model, PCB revision and image integrity.</p></div><div class="panel"><strong>3. Restore via USB</strong><p>Use the vendor-approved procedure and verified recovery image. Factory restoration can erase data.</p></div><div class="note">No firmware image or flashing command included.</div><div class="row">'+btn("Back to device","device")+'</div>')}
+document.getElementById("home").addEventListener("click",home);
+view.addEventListener("click",event=>{const b=event.target.closest("button[data-go]");if(!b)return;const a=b.dataset.go;
+if(a.startsWith("lesson:")){lesson=Number(a.split(":")[1]);article();return}
+const actions={library,connect:connectivity,signal,device,selftest,recovery,nextlesson:()=>{lesson=(lesson+1)%lessons.length;article()},prevfixture:()=>{fixture=(fixture+fixtures.length-1)%fixtures.length;connectivity()},nextfixture:()=>{fixture=(fixture+1)%fixtures.length;connectivity()},nexttrace:()=>{trace=(trace+1)%8;signal()},wrong:()=>{document.getElementById("answer").textContent="Not quite. Strength values cannot identify a person."},correct:()=>{document.getElementById("answer").textContent="Correct. These are invented measurements, not identities."}};if(actions[a])actions[a]()});
+home();
+</script></body></html>

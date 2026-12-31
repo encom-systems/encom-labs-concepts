@@ -1,0 +1,35 @@
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+const {pathToFileURL}=require("node:url");
+(async()=>{
+ const browser=await chromium.launch({executablePath:"/usr/bin/chromium",args:["--no-sandbox"]});
+ const page=await browser.newPage({viewport:{width:450,height:660},deviceScaleFactor:2});
+ const errors=[], external=[];
+ page.on("pageerror",err=>errors.push(err.message));
+ page.on("request",req=>{if(!req.url().startsWith("file:"))external.push(req.url())});
+ await page.goto(pathToFileURL(__dirname+"/index.html").href);
+ const checks=[];
+ const check=(name,ok)=>{assert.ok(ok,name);checks.push(name)};
+ const text=async()=>await page.locator("main").innerText();
+ const shot=async name=>page.screenshot({path:name+".png"});
+ const go=async a=>page.locator('button[data-go="'+a+'"]').click();
+ const home=async()=>page.locator("#home").click();
+ check("Entry point has four menu tiles",await page.locator(".tile").count()===4);
+ check("Persistent SIMULATED badge",await page.locator(".badge").innerText()==="SIMULATED · OFFLINE");
+ const bounds=await page.locator(".screen").boundingBox();
+ check("320×480 native screen layout",bounds.width===320&&bounds.height===480);
+ await shot("01-home");
+ await go("library");check("Five field lessons",await page.locator(".tile").count()===5);await shot("02-library");
+ await go("lesson:0");check("Lesson content",/local network/i.test(await text()));await go("nextlesson");check("Lesson next",/IP address/i.test(await text()));
+ await home();await go("connect");check("Default healthy fictional connection",/Healthy connection/.test(await text()));await shot("03-connectivity");
+ await go("nextfixture");check("Missing address state",/Not assigned/.test(await text()));await go("nextfixture");check("Timed out state",/Timed out/.test(await text()));await go("nextfixture");check("Fixture wrap",/Healthy connection/.test(await text()));
+ await home();await go("signal");check("Exactly 24 synthetic samples",await page.locator(".bargraph i").count()===24);await shot("04-classroom");
+ const old=await page.locator(".bargraph").innerHTML();await go("nexttrace");check("Synthetic trace changes",old!==await page.locator(".bargraph").innerHTML());
+ await go("wrong");check("Quiz correction",/Not quite/.test(await text()));await go("correct");check("Quiz correct",/Correct/.test(await text()));
+ await home();await go("device");check("Target spec and physical tests unrun",/16 \/ 8 MB/.test(await text())&&/UNRUN/.test(await text()));await shot("05-device");
+ await go("selftest");check("No fabricated hardware pass",/UNRUN/.test(await text()));await go("device");await go("recovery");check("Recovery warns erase",/erase data/.test(await text()));await shot("06-recovery");await home();
+ await page.setViewportSize({width:375,height:667});check("Mobile viewport no horizontal overflow",await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await shot("07-mobile");
+ check("No JS runtime errors",errors.length===0);check("No external requests",external.length===0);
+ await browser.close();
+ console.log(checks.map((s,i)=>"PASS "+(i+1)+": "+s).join("\n"));
+})().catch(e=>{console.error(e);process.exit(1)})
