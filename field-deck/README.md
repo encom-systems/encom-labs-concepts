@@ -20,12 +20,21 @@ The dataset comprises nine original educational sample notes. They are not a val
 - For physical hardware validation, the owner would select a suitable SBC/display and verify the display resolution, input controls, OS/browser availability, enclosure fit, power/thermal behavior and safe electrical design. A real hardware build, RF functions, validated dataset or sensor integration is a separately scoped task, not represented as completed.
 - Do not use the notes for emergency navigation, plant/food safety, medical, survival or operational decisions. This concept supplies educational samples, no plant edibility or medical advice.
 
+## Community feedback — 2026-12-31
+
+An Instagram viewer suggested:
+
+> I would add a field TCCC and a K9 TCCC
+
+**You asked. We listened.** In response, ENCOM Labs added human TCCC and working-dog K9 TCCC reference categories to the Field Library roadmap, alongside selected non-combat Ranger Handbook material and reviewed outdoor survival and field-safety guides. A 14-second narrated community-response Reel featuring Mote was prepared to communicate the update. These are planned references, not installed or validated prototype features.
+
 ## Planned offline reference packs
 
 These are roadmap items, not content included in the nine-note demonstration or validated capabilities of the product.
 
 - **Ranger Handbook — non-combat reference selection:** evaluate source editions for land navigation, map reading, general fieldcraft, outdoor preparedness and field safety. Curate only suitable non-weapon instructional material; verify reuse rights, source edition and review date before inclusion.
 - **Human TCCC and working-dog K9 TCCC:** evaluate authoritative Joint Trauma System references for a future offline reference category. Obtain appropriate clinical and veterinary review before inclusion; identify intended audience, publication/revision dates and limitations. Not a substitute for training or professional care.
+- **Outdoor survival guides:** evaluate authoritative non-combat sources on outdoor preparedness, shelter, water safety, and environmental hazards; review source rights and currency before inclusion.
 - **Field hazard awareness:** include reviewed references for recognizing hazards, avoiding dangerous materials and requesting qualified assistance; no weapon construction or improvised-munitions instructions.
 
 All future reference packs should be searchable offline, individually attributed and versioned, with stale-content warnings and no implication that the current demo includes or validates those resources.
