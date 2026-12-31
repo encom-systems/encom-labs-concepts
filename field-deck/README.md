@@ -34,9 +34,9 @@ An Instagram viewer suggested:
 
 ## Customize your offline reference library
 
-Suggested reference categories for community-built Field Decks are listed below. The current code ships with nine sample notes rather than the full third-party reference documents; builders can curate appropriate resources for their own devices.
+Suggested reference categories for community-built Field Decks are listed below. The current application contains nine built-in sample notes. The reference catalog is separate from the built-in dataset; document availability is determined by the library's actual contents.
 
-- **Ranger Handbook — TC 3-21.76 (2017), U.S. Department of the Army:** complete-publication document-level reference catalog entry. The 2017 handbook PDF was supplied for identification; the full document is not distributed with this demo. The catalog identifies the complete publication rather than claiming that its contents are bundled. This is a bibliographic entry; any document distribution or incorporation of instructional material requires a separate rights and suitability review. No handbook text is bundled with the current demo.
+- **Ranger Handbook — TC 3-21.76 (2017), U.S. Department of the Army:** complete-publication document-level reference catalog entry. Record the publication edition and provenance. The catalog describes reference titles separately from the nine built-in demonstration notes.
 - **Human TCCC and working-dog K9 TCCC:** evaluate authoritative Joint Trauma System references for an offline reference category. Obtain appropriate clinical and veterinary review before inclusion; identify intended audience, publication/revision dates and limitations. Not a substitute for training or professional care.
 - **Outdoor survival guides:** evaluate authoritative non-combat sources on outdoor preparedness, shelter, water safety, and environmental hazards; review source rights and currency before inclusion.
 - **Field hazard awareness:** include reviewed references for recognizing hazards, avoiding dangerous materials and requesting qualified assistance; no weapon construction or improvised-munitions instructions.
