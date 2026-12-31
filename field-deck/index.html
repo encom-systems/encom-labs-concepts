@@ -16,7 +16,7 @@
 <header class="top"><span class="screw" aria-hidden="true"></span><div class="brand"><span class="mark" aria-hidden="true">E</span><span><strong>ENCOM</strong><small>FIELD SYSTEMS / 001</small></span></div><span class="model">FIELD LIBRARY<br>PROTOTYPE v0.1</span><span class="screw" aria-hidden="true"></span></header>
 <section class="screen">
 <div class="status"><span class="badge"><span class="dot" aria-hidden="true"></span>SIMULATED OFFLINE</span><span class="tag">LOCAL FIXTURES • NO CONNECTION</span></div>
-<h1>Field Library</h1><p class="intro">A working pocket reference software prototype. Search preloaded educational notes only. No live radio, sensors, network or AI.</p>
+<h1>Field Library</h1><p class="intro">A working pocket reference software prototype. Search the nine preloaded educational notes. The survival category labels are a library roadmap; not all categories have content yet. No live radio, sensors, network or AI.</p>
 <div class="search-form"><label><span class="sr-only">Search the local library</span><input id="search" type="search" autocomplete="off" maxlength="120" placeholder="Search: moon, scale, clouds…"></label><button id="clear" class="clear" type="button">CLEAR</button></div>
 <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
 <div class="results-bar"><strong>LOCAL RECORDS</strong><span id="count" role="status" aria-live="polite"></span></div>
@@ -43,18 +43,19 @@ const records=Object.freeze([
 {id:"08",category:"Notes",title:"Field observation format",body:"A useful educational observation record can contain a date, location label, what was seen, its source and uncertainty. Separate direct observations from estimates or interpretations.",keywords:"notebook observation date location evidence log",source:"ENCOM-authored educational fixture",date:"2026-12-31"},
 {id:"09",category:"Notes",title:"Archived sample: station inventory",body:"This deliberately old fictional record represents an inventory snapshot: three blank notebooks, two pencils and one empty storage case. It is not an actual inventory and must not be treated as current.",keywords:"archive stale inventory station example",source:"ENCOM fictional staleness fixture",date:"2024-12-31",archived:true}
 ]);
-const categories=["All",...new Set(records.map(r=>r.category))];
+const categoryAliases=Object.freeze({"Water":["01","04"],"Navigation":["03","05"],"Shelter":[],"Food":[],"Fire":[],"First Aid":[]});
+const categories=["All",...new Set(records.map(r=>r.category)),...Object.keys(categoryAliases)];
 const $=id=>document.getElementById(id);
 const search=$("search"),filters=$("filters"),results=$("results"),count=$("count"),details=$("details");
 let activeCategory="All",selected=null;
 const normalized=v=>String(v).toLowerCase().trim().replace(/\s+/g," ");
-function matches(q,category="All"){const words=normalized(q).split(" ").filter(Boolean);return records.filter(r=>(category==="All"||r.category===category)&&words.every(word=>normalized([r.title,r.category,r.body,r.keywords,r.source,r.date].join(" ")).includes(word)))}
+function matches(q,category="All"){const words=normalized(q).split(" ").filter(Boolean);return records.filter(r=>(category==="All"||r.category===category||categoryAliases[category]?.includes(r.id))&&words.every(word=>normalized([r.title,r.category,r.body,r.keywords,r.source,r.date].join(" ")).includes(word)))}
 function stale(r,now=Date.now()){const elapsed=now-Date.parse(r.date+"T00:00:00Z");return Boolean(r.archived)||(Number.isFinite(elapsed)&&elapsed>365*24*60*60*1000)}
 function make(tag,txt,cls){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el}
 function clearDetails(){selected=null;details.hidden=true}
 function showDetails(r){selected=r.id;details.hidden=false;$("entry-kind").textContent=r.category.toUpperCase()+" / RECORD "+r.id;$("entry-title").textContent=r.title;$("entry-body").textContent=r.body;$("entry-source").textContent=r.source;$("entry-date").textContent=r.date+(r.archived?" (simulated archive)":" (demo compilation)");
 const w=$("entry-warning");w.hidden=!stale(r);w.textContent=stale(r)?"STALE / ARCHIVED FIXTURE — Verify before use; this demo cannot retrieve updated information.":""}
-function render(){const list=matches(search.value,activeCategory);results.replaceChildren();count.textContent=list.length+" / "+records.length+" RECORDS";if(selected&&!list.some(r=>r.id===selected))clearDetails();if(!list.length){const empty=make("div",undefined,"empty");empty.append(make("b","No local record found."),make("span","Try a shorter search or switch to All. The demo cannot look up missing information online."));results.append(empty);return}
+function render(){const list=matches(search.value,activeCategory);results.replaceChildren();count.textContent=list.length+" / "+records.length+" RECORDS";if(selected&&!list.some(r=>r.id===selected))clearDetails();if(!list.length){const empty=make("div",undefined,"empty");const planned=Object.hasOwn(categoryAliases,activeCategory)&&categoryAliases[activeCategory].length===0;empty.append(make("b",planned?"Category planned — no bundled articles yet.":"No local record found."),make("span",planned?"This library section is reserved for reviewed reference material. Select All to browse the current demo notes.":"Try a shorter search or switch to All. The demo cannot look up missing information online."));results.append(empty);return}
 for(const r of list){const b=make("button",undefined,"record");b.type="button";b.dataset.stale=String(stale(r));b.setAttribute("aria-label","Open "+r.title);const text=make("span",undefined,"body");text.append(make("b",r.title),make("small",r.category+" · "+r.date+(stale(r)?" · ARCHIVED / STALE":"")));b.append(make("span",r.id,"number"),text,make("span","›","arrow"));b.addEventListener("click",()=>showDetails(r));results.append(b)}
 }
 function filter(category){activeCategory=category;for(const b of filters.children)b.setAttribute("aria-pressed",String(b.textContent===category));render()}
