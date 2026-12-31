@@ -30,13 +30,13 @@ An Instagram viewer suggested:
 
 > I would add a field TCCC and a K9 TCCC
 
-**You asked. We listened.** In response, ENCOM Labs added human TCCC and working-dog K9 TCCC to the community reference-pack recommendations, alongside non-combat Ranger Handbook material and outdoor survival and field-safety guides. A 14-second narrated community-response Reel featuring Mote was prepared to communicate the update.
+**You asked. We listened.** In response, ENCOM Labs added human TCCC and working-dog K9 TCCC to the community reference-pack recommendations, alongside a complete-publication Ranger Handbook catalog entry and outdoor survival and field-safety guides. A 14-second narrated community-response Reel featuring Mote was prepared to communicate the update.
 
 ## Customize your offline reference library
 
 Suggested reference categories for community-built Field Decks are listed below. The current code ships with nine sample notes rather than the full third-party reference documents; builders can curate appropriate resources for their own devices.
 
-- **Ranger Handbook — non-combat reference selection:** evaluate source editions for land navigation, map reading, general fieldcraft, outdoor preparedness and field safety. Curate only suitable non-weapon instructional material; verify reuse rights, source edition and review date before inclusion.
+- **Ranger Handbook — complete publication:** identify the full handbook as a document-level reference in the library catalog, rather than limiting the catalog entry to selected chapters. Record its edition, publication date and provenance. This is a bibliographic entry; any document distribution or incorporation of instructional material requires a separate rights and suitability review. No handbook text is bundled with the current demo.
 - **Human TCCC and working-dog K9 TCCC:** evaluate authoritative Joint Trauma System references for an offline reference category. Obtain appropriate clinical and veterinary review before inclusion; identify intended audience, publication/revision dates and limitations. Not a substitute for training or professional care.
 - **Outdoor survival guides:** evaluate authoritative non-combat sources on outdoor preparedness, shelter, water safety, and environmental hazards; review source rights and currency before inclusion.
 - **Field hazard awareness:** include reviewed references for recognizing hazards, avoiding dangerous materials and requesting qualified assistance; no weapon construction or improvised-munitions instructions.
