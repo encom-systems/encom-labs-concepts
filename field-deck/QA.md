@@ -17,10 +17,13 @@ PASS Injected markup is searched as literal text, not inserted
 PASS Every record has original source, explicit date, category and body
 PASS Static network restrictions and no external links/resources
 PASS Offline conceptual claims explicit
-13 checks passed; DOM test double only, no real browser rendering.
+PASS Ranger Handbook link is local and its file is present
+14 checks passed; DOM test double only, no real browser rendering.
 ~~~
 
 Static checks verify self-contained markup, no external resource URLs or fetch/WebSocket/XMLHttpRequest/EventSource calls, and a deny-by-default CSP with connect-src none. This is not a network-traffic capture or full security audit.
+
+Update, 2027-01-01: the Ranger Handbook (TC 3-21.76, April 2017, 370 pages, 15.3 MB) was added under `references/`, unaltered, and linked from the demo. The release statement, edition and page count were read from the file itself. The check "Offline conceptual claims explicit" looked for wording that the page no longer uses; it now looks for the current wording. In a desktop Chromium 140 engine with the network turned off, clicking the link in a local copy of the `field-deck` folder opened the 370-page PDF. It has not been tried on a phone or a physical Field Deck.
 
 Real browser attempt: BLOCKED — Python Playwright Chromium launch failed because /usr/bin/chromium pointed to missing /usr/lib/chromium/chromium. No additional installation attempted. No screenshot, visual/mobility verification, actual browser CSP enforcement or physical display tests claimed.
 

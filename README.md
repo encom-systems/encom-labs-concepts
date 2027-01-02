@@ -4,10 +4,10 @@
 
 | Project | Try it | Status |
 | --- | --- | --- |
-| Field Deck / Field Library | [Offline library demo](field-deck/index.html) · [documentation](field-deck/README.md) | Working software prototype; not for sale yet |
+| Field Deck / Field Library | [Offline library demo](field-deck/index.html) · [documentation](field-deck/README.md) · [Ranger Handbook](field-deck/references/README.md) | Working software prototype; not for sale yet |
 | Pocket Lab | [Screen demo](pocket-lab/index.html) · [documentation](pocket-lab/README.md) | Ready-built ESP32 for beginners; enclosure in design and production; not for sale yet |
 
-Download either folder or the repository and open the relevant HTML file locally. Sample content is original, educational, and deliberately limited. No live radio, device scanning, AI, positioning, or internet services are implemented. These are not emergency or medical tools.
+Download either folder or the repository and open the relevant HTML file locally. Sample content is original, educational, and deliberately limited. The one exception is the Ranger Handbook in `field-deck/references`, a U.S. Army publication that ENCOM did not write. No live radio, device scanning, AI, positioning, or internet services are implemented. These are not emergency or medical tools.
 
 Original source available for personal, noncommercial use and community experimentation under each project's supplied concept license. ENCOM branding and commercial rights remain reserved.
 

@@ -30,13 +30,13 @@ An Instagram viewer suggested:
 
 > I would add a field TCCC and a K9 TCCC
 
-**You asked. We listened.** In response, ENCOM Labs added human TCCC and working-dog K9 TCCC to the community reference-pack recommendations, alongside a complete-publication Ranger Handbook catalog entry and outdoor survival and field-safety guides. A 14-second narrated community-response Reel featuring Mote was prepared to communicate the update.
+**You asked. We listened.** In response, ENCOM Labs added human TCCC and working-dog K9 TCCC to the community reference-pack recommendations, alongside the complete Ranger Handbook and outdoor survival and field-safety guides. A 14-second narrated community-response Reel featuring Mote was prepared to communicate the update.
 
 ## Customize your offline reference library
 
-Suggested reference categories for community-built Field Decks are listed below. The current application contains nine built-in sample notes. The reference catalog is separate from the built-in dataset; document availability is determined by the library's actual contents.
+Suggested reference categories for community-built Field Decks are listed below. The current application contains nine built-in sample notes. Reference documents are separate from that dataset. The Ranger Handbook is included as a file; the other categories are suggestions and are not included.
 
-- **Ranger Handbook — TC 3-21.76 (2017), U.S. Department of the Army:** complete-publication document-level reference catalog entry. Record the publication edition and provenance. The catalog describes reference titles separately from the nine built-in demonstration notes.
+- **Ranger Handbook — TC 3-21.76 (2017), U.S. Department of the Army:** **included, complete and unaltered** ([PDF, 370 pages, 15.3 MB](references/TC-3-21.76-Ranger-Handbook-2017.pdf)). Edition, source and release statement are in [references/README.md](references/README.md). The demo links to the file, so it opens offline when you download the whole `field-deck` folder. The demo's search covers the nine notes only, not the handbook's text.
 - **Human TCCC and working-dog K9 TCCC:** evaluate authoritative Joint Trauma System references for an offline reference category. Obtain appropriate clinical and veterinary review before inclusion; identify intended audience, publication/revision dates and limitations. Not a substitute for training or professional care.
 - **Outdoor survival guides:** evaluate authoritative non-combat sources on outdoor preparedness, shelter, water safety, and environmental hazards; review source rights and currency before inclusion.
 - **Field hazard awareness:** include reviewed references for recognizing hazards, avoiding dangerous materials and requesting qualified assistance; no weapon construction or improvised-munitions instructions.
@@ -47,6 +47,7 @@ Custom reference packs should be searchable offline, individually attributed and
 
 - `index.html` — one complete HTML/CSS/JS application.
 - `test_field_library.js` — dependency-free Node tests for embedded script and mock DOM interactions.
+- `references/` — the Ranger Handbook PDF and its source notes; a U.S. Army publication, not ENCOM's work and not covered by `LICENSE.txt`.
 - `QA.md` — executed results and real-browser limitation.
 - `LICENSE.txt` — community concept source license for original source code and sample content.
 
@@ -54,6 +55,6 @@ Custom reference packs should be searchable offline, individually attributed and
 
 Run `node test_field_library.js` optionally, if Node is already installed. No dependency installation required.
 
-**Executed:** 13/13 checks passed, including script initialization, search, category filtering, source/date display, archived and age-triggered staleness, no results, reset, literal hostile input, dataset metadata and network-related static checks. Real-browser rendering, keyboard/touch and physical 5-inch display were not verified because the installed Chromium launcher pointed at a missing executable. No actual UI screenshot was captured. Before using the concept on a real device, open and test the HTML directly on the intended desktop/mobile browser and target display; verify scrolling, keyboard/touch, stale/no-result behavior, accessibility, and completely offline operation.
+**Executed:** 14/14 checks passed, including script initialization, search, category filtering, source/date display, archived and age-triggered staleness, no results, reset, literal hostile input, dataset metadata and network-related static checks. Real-browser rendering, keyboard/touch and physical 5-inch display were not verified because the installed Chromium launcher pointed at a missing executable. No actual UI screenshot was captured. Before using the concept on a real device, open and test the HTML directly on the intended desktop/mobile browser and target display; verify scrolling, keyboard/touch, stale/no-result behavior, accessibility, and completely offline operation.
 
-Source code, illustration-style CSS enclosure and editorial fixtures are original for this demo. No external art, licensed binaries, third-party datasets, protected music or customer records included. Personal, noncommercial community experimentation is permitted under LICENSE.txt; branding and commercial rights are reserved.
+Source code, illustration-style CSS enclosure and editorial fixtures are original for this demo. Apart from the U.S. Army handbook in `references/`, no external art, licensed binaries, third-party datasets, protected music or customer records are included. Personal, noncommercial community experimentation is permitted under LICENSE.txt; branding and commercial rights are reserved.
