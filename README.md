@@ -1,11 +1,11 @@
 # ENCOM Labs | Working Prototypes
 
-**Working prototypes — not for sale yet.** Field Deck and Pocket Lab are in development. **Pocket Lab's hardware is built; only its enclosure is still in design and production.** Field Deck's branded enclosure is pending. This repository contains the working browser-based software prototypes you can try today. The public demos do not establish physical hardware performance or production readiness.
+**Working prototypes — not for sale yet.** Field Deck and Pocket Lab are in development. **Pocket Lab is an ESP32 board running software from GitHub; its enclosure is still in design and production.** Field Deck's branded enclosure is pending. This repository contains the working browser-based software prototypes you can try today. The public demos do not establish physical hardware performance or production readiness.
 
 | Project | Try it | Status |
 | --- | --- | --- |
 | Field Deck / Field Library | [Offline library demo](field-deck/index.html) · [documentation](field-deck/README.md) | Working software prototype; not for sale yet |
-| Pocket Lab | [ESP32 interface demo](pocket-lab/index.html) · [documentation](pocket-lab/README.md) | Hardware built; enclosure in design and production; not for sale yet |
+| Pocket Lab | [ESP32 interface demo](pocket-lab/index.html) · [documentation](pocket-lab/README.md) | ESP32 board running software from GitHub; enclosure in design and production; not for sale yet |
 
 Download either folder or the repository and open the relevant HTML file locally. Sample content is original, educational, and deliberately limited. No live radio, device scanning, AI, positioning, or internet services are implemented. These are not emergency or medical tools.
 

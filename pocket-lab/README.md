@@ -1,6 +1,6 @@
 # ENCOM Pocket Lab — working prototype, version 0.1
 
-**Working prototype — not for sale yet.** **The hardware is built. The enclosure is the only part still to come, and it is in design and production.** This repository contains the working browser-based UI prototype. It does not include firmware or physical test results, so the public demo does not establish hardware performance.
+**Working prototype — not for sale yet.** **Pocket Lab is an ESP32 board running software from GitHub. The enclosure is the only part still to come, and it is in design and production.** This repository contains the browser-based UI prototype, not the software on the board. That software's source and license are not recorded here yet. The public demo does not establish hardware performance.
 
 Extract the ZIP and double-click index.html. It is self-contained and runs offline in a modern browser. No dependencies, account, installation, or networking. The 320x480 screen is a browser representation, not ESP32 firmware.
 
@@ -11,7 +11,7 @@ Pocket Lab is designed as a customizable personal security and privacy device fo
 **Product development targets:** 16 MB flash, 8 MB PSRAM, a 3.5-inch 320 × 480 capacitive touchscreen, microSD expansion, USB-C data/power, and an integrated rechargeable battery. These targets are shown in product materials; the selected board's manufacturer specifications are not evidence of ENCOM hardware integration or validation.
 
 ## Components
-This is the published component list. The exact board revision and parts in the built unit are not recorded here yet.
+This is the published component list. The exact ESP32 board in use is not recorded here yet.
 - Waveshare ESP32-S3-Touch-LCD-3.5, SKU 30733, board revision V2, ESP32-S3R8 with 16 MB flash / 8 MB PSRAM, 320x480 capacitive IPS display and microSD slot.
 - 16 GB reputable microSD, target FAT32, capacity and filesystem to be verified.
 - USB-C data/power cable, 5 V external certified USB power source. Validate current needs on an owned physical sample. P0 bench evaluation uses external USB power. An integrated rechargeable battery and USB-C charging are development targets for the portable enclosure; battery capacity, charging design, protection, runtime and physical integration are not yet validated.
@@ -27,13 +27,11 @@ Third-party UI screens, mascots and artwork are illustrative examples, not ENCOM
 ## Scope
 Original learning guide; fictional own-network diagnostics (documentation-only RFC 5737 addresses); deterministic synthetic charts; device information; recovery explainer. No actual device access, RF activity, scans, capture, third-party identification, surveillance, interference or flashing.
 ## Hardware checks: no results recorded here yet
-This list is the test plan. A check counts as passed only when its result and date are added here.
-- Confirm delivered SKU/PCB revision, display and touch calibration and fit.
-- Confirm USB power/current needs and native data connection safely; verify thermal behavior.
-- For the rechargeable design target, review the selected battery and charging/protection system, enclosure fit, thermal safety and measured runtime before making any performance claim.
-- Check 20 cold boots, 20 menu traversals, 9-point touch edges, missing/corrupt microSD fallback, display legibility.
-- Verify radio-off default; owned-device fixture only if permitted; no third-party network testing.
-- Verify firmware image matching and integrity, controlled backup and factory recovery on owner-approved sample.
-- Record actual binary, internal RAM and PSRAM use; one-hour stability run; no claims until measured.
+What to check on the board before making any performance claim:
+- The board, screen and touch work, including with no memory card.
+- It starts reliably and runs for an hour without overheating.
+- The radios stay off until turned on. Test only your own devices and networks.
+- The software's source, version and license are recorded, and the board can be restored.
+- Battery and charging, only if a battery is added.
 ## Browser test
 See TEST.md for actual checks and limitations. It covers the browser demo only; no physical test results are recorded in this repository yet.
