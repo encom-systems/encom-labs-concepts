@@ -1,6 +1,6 @@
 # ENCOM Pocket Lab — working prototype, version 0.1
 
-**Working prototype — not for sale yet.** **Pocket Lab is an ESP32 board running software from GitHub. The enclosure is the only part still to come, and it is in design and production.** This repository contains the browser-based UI prototype, not the software on the board. That software's source and license are not recorded here yet. The public demo does not establish hardware performance.
+**Working prototype — not for sale yet.** **Pocket Lab is an ESP32 board running software from GitHub. The enclosure is the only part still to come, and it is in design and production.** This repository contains the browser-based UI prototype and no ESP32 firmware. The source and license of the software on the board are not recorded here yet. The public demo does not establish hardware performance.
 
 Extract the ZIP and double-click index.html. It is self-contained and runs offline in a modern browser. No dependencies, account, installation, or networking. The 320x480 screen is a browser representation, not ESP32 firmware.
 
