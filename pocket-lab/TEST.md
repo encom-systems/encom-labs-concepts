@@ -20,7 +20,7 @@ PASS Synthetic fixture changes
 PASS Quiz wrong
 PASS Quiz correct
 PASS Target memory
-PASS Hardware tests unrun
+PASS No physical results claimed
 PASS No fabricated physical pass
 PASS Recovery erase warning
 PASS Home navigation
