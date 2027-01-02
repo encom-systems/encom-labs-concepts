@@ -24,8 +24,8 @@ home.click();go("signal");check("Synthetic 24 samples",(view.innerHTML.match(/<i
 const prior=view.innerHTML;go("nexttrace");check("Synthetic fixture changes",prior!==view.innerHTML);
 go("wrong");check("Quiz wrong",answer.textContent.includes("Not quite"));
 go("correct");check("Quiz correct",answer.textContent.includes("Correct"));
-home.click();go("device");check("Target memory",has("16 / 8 MB"));check("Hardware tests unrun",has("UNRUN"));
-go("selftest");check("No fabricated physical pass",has("UNRUN"));
+home.click();go("device");check("Target memory",has("16 / 8 MB"));check("No physical results claimed",has("NOT RECORDED HERE"));
+go("selftest");check("No fabricated physical pass",has("NOT CHECKED HERE"));
 go("device");go("recovery");check("Recovery erase warning",has("erase data"));
 home.click();check("Home navigation",has("Field Library"));
 check("No network or device access APIs",!/fetch\(|XMLHttpRequest|WebSocket|navigator\.(bluetooth|usb|serial)/.test(code));

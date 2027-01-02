@@ -8,4 +8,6 @@ Verified both deployed apps through their user entry points on GitHub Pages.
 
 These are hosted browser smoke checks, not a full mobile, disconnected-browser or physical-hardware test. Node checks: Field Deck 13/13, Pocket Lab 20/20. No powered electronics or RF capability was used.
 
+Update, 2027-01-01: this is a dated record. Pocket Lab's status wording has changed since this check; see [its notes](pocket-lab/README.md) for what is built.
+
 Try both: https://encom-systems.github.io/encom-labs-concepts/
